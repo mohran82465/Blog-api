@@ -39,7 +39,18 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
+        // 'email_verified_at' => 'datetime',
+        // 'password' => 'hashed',
     ];
+    public function profile()
+    {
+        return $this->hasOne(Profile::class); 
+    }
+    public function posts(){
+        return $this->hasMany(Post::class); 
+    }
+    public function favoritPost(){
+        return $this->belongsToMany(Post::class,'favorites'); 
+    }
+
 }
